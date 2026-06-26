@@ -56,7 +56,7 @@ export function ToolCard({
       <Link
         href={tool.route}
         onClick={onClick}
-        className="tool-card-compact block p-3 border border-gray-200 hover:border-blue-300 hover:bg-gray-50 transition-colors"
+        className="tool-card-compact block p-4 rounded-3xl border border-slate-200 bg-slate-50 hover:border-sky-300 hover:bg-sky-50 transition-colors"
       >
         <div className="flex items-start gap-3">
           <span className="tool-icon text-2xl" aria-hidden="true">
@@ -88,9 +88,12 @@ export function ToolCard({
       <Card
         variant="bordered"
         padding="md"
-        className="tool-card-featured h-full flex flex-col"
+        className="tool-card-featured h-full flex flex-col bg-gradient-to-br from-sky-50 via-white to-amber-50"
       >
-        <div className="tool-card-icon text-4xl mb-3" aria-hidden="true">
+        <div
+          className="tool-card-icon text-4xl mb-3 rounded-full bg-white/90 p-4 shadow-sm"
+          aria-hidden="true"
+        >
           {icon}
         </div>
         <CardContent className="flex-1">
@@ -141,7 +144,7 @@ export function ToolCard({
     <Card
       variant="bordered"
       padding="md"
-      className="tool-card h-full flex flex-col"
+      className="tool-card h-full flex flex-col bg-slate-50"
     >
       <div className="tool-card-header flex items-start gap-3 mb-3">
         <span className="tool-icon text-3xl" aria-hidden="true">

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { registerTool } from "@/lib/tool-registry";
 import type { ToolModule, ToolProps } from "@/types/tool";
 
 const STORAGE_KEY = "tools2learn-ela-book-discussions";
-const ARCHIVE_STORAGE_KEY = "tools2learn-ela-book-archive-entries";
 
 type DiscussionTopic = {
   id: string;
@@ -56,28 +56,6 @@ function loadMessages(): DiscussionMessage[] {
 function saveMessages(messages: DiscussionMessage[]) {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
-}
-
-function promoteToArchive(message: DiscussionMessage, topic: DiscussionTopic) {
-  if (typeof window === "undefined") return;
-
-  const promotedEntry = {
-    id: `promoted-${message.id}`,
-    title: `${topic.title} — Community Perspective`,
-    author: message.author || "Student Perspective",
-    focus: topic.prompt,
-    recommendation: message.message,
-    rating: 4.3,
-    source: "promoted",
-    createdAt: new Date().toISOString(),
-  };
-
-  const stored = window.localStorage.getItem(ARCHIVE_STORAGE_KEY);
-  const archiveEntries = stored ? (JSON.parse(stored) as unknown[]) : [];
-  window.localStorage.setItem(
-    ARCHIVE_STORAGE_KEY,
-    JSON.stringify([promotedEntry, ...archiveEntries]),
-  );
 }
 
 export function ElaBookDiscussionTool({ config }: ToolProps) {
@@ -193,28 +171,16 @@ export function ElaBookDiscussionTool({ config }: ToolProps) {
     saveMessages(nextMessages);
   };
 
-  const handlePromote = () => {
-    if (!selectedTopic) {
-      setStatus("Please choose a book/topic before promoting a perspective.");
-      return;
-    }
-    if (!topMessage) {
-      setStatus("Add a perspective first to promote it to the archive.");
-      return;
-    }
-    if (topMessage.promoted) {
-      setStatus("This perspective has already been promoted.");
-      return;
-    }
+  const router = useRouter();
 
-    promoteToArchive(topMessage, selectedTopic);
-
-    const nextMessages = messages.map((message) =>
-      message.id === topMessage.id ? { ...message, promoted: true } : message,
+  const handleViewAll = () => {
+    if (!selectedTopicId) {
+      setStatus("Please choose a book/topic before viewing perspectives.");
+      return;
+    }
+    router.push(
+      `/tools/ela-book-discussion/perspectives?topic=${selectedTopicId}`,
     );
-    setMessages(nextMessages);
-    saveMessages(nextMessages);
-    setStatus("The top perspective has been promoted to the ELA Book Archive.");
   };
 
   return (
@@ -232,8 +198,8 @@ export function ElaBookDiscussionTool({ config }: ToolProps) {
         </div>
         <p className="mt-4 text-gray-700">
           Join book discussions on themes, symbols, characters, and structure.
-          Submit your perspective, vote for the best ideas, and promote the
-          strongest message into the archive.
+          Submit your perspective, vote for the best ideas, and view the full
+          set of perspectives for each book.
         </p>
       </section>
 
@@ -382,15 +348,15 @@ export function ElaBookDiscussionTool({ config }: ToolProps) {
             ) : null}
             <button
               type="button"
-              onClick={handlePromote}
-              disabled={!selectedTopic || !topMessage}
+              onClick={handleViewAll}
+              disabled={!selectedTopic}
               className={`inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white ${
-                selectedTopic && topMessage
+                selectedTopic
                   ? "bg-violet-700 hover:bg-violet-800"
                   : "bg-slate-300 cursor-not-allowed"
               }`}
             >
-              Promote top perspective
+              View all perspectives
             </button>
             {status && <p className="text-sm text-slate-600">{status}</p>}
           </div>

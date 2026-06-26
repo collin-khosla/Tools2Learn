@@ -28,8 +28,10 @@
   --color-border-light: var(--border-light);
   --color-muted: var(--muted);
   --color-muted-light: var(--muted-light);
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
 }
 
 * {
@@ -47,27 +49,27 @@ body {
 
 /* Early 2000s aesthetic utilities */
 .btn {
-  @apply inline-flex items-center justify-center font-medium transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed border;
+  @apply inline-flex items-center justify-center rounded-full bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition duration-150 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2 disabled:opacity-70 disabled:cursor-not-allowed border border-transparent;
 }
 
 .btn-primary {
-  @apply bg-blue-600 text-white border-blue-600 hover:bg-blue-700 focus:ring-blue-500;
+  @apply bg-sky-600 text-white hover:bg-sky-700 focus:ring-sky-300;
 }
 
 .btn-secondary {
-  @apply bg-white text-gray-700 border-gray-300 hover:bg-gray-50 focus:ring-gray-400;
+  @apply bg-white text-slate-700 border-slate-300 hover:bg-slate-100 focus:ring-slate-300;
 }
 
 .btn-danger {
-  @apply bg-red-600 text-white border-red-600 hover:bg-red-700 focus:ring-red-500;
+  @apply bg-rose-600 text-white border-transparent hover:bg-rose-700 focus:ring-rose-300;
 }
 
 .btn-warning {
-  @apply bg-yellow-600 text-white border-yellow-600 hover:bg-yellow-700 focus:ring-yellow-500;
+  @apply bg-amber-500 text-slate-900 border-transparent hover:bg-amber-600 focus:ring-amber-300;
 }
 
 .btn-success {
-  @apply bg-green-600 text-white border-green-600 hover:bg-green-700 focus:ring-green-500;
+  @apply bg-emerald-600 text-white border-transparent hover:bg-emerald-700 focus:ring-emerald-300;
 }
 
 .btn-sm {
@@ -83,11 +85,11 @@ body {
 }
 
 .input {
-  @apply w-full px-3 py-2 border border-gray-300 bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-150;
+  @apply w-full px-4 py-3 border border-slate-300 bg-slate-50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-200 focus:border-sky-300 transition-all duration-150 rounded-3xl shadow-sm;
 }
 
 .input-error {
-  @apply border-red-300 focus:ring-red-500;
+  @apply border-red-300 focus:ring-red-200;
 }
 
 .label {
@@ -107,11 +109,11 @@ body {
 }
 
 .category-badge {
-  @apply inline-flex items-center px-2 py-0.5 text-xs font-medium border rounded;
+  @apply inline-flex items-center rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sky-700;
 }
 
 .tag {
-  @apply inline-flex items-center px-2 py-0.5 text-xs border rounded;
+  @apply inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-600;
 }
 
 /* Navbar */
@@ -462,36 +464,36 @@ body {
 
 /* Tool Cards */
 .tool-card-compact {
-  @apply block p-3 border border-gray-200 hover:border-blue-300 hover:bg-gray-50 transition-colors;
+  @apply block p-5 rounded-3xl border border-slate-200 bg-slate-50 hover:border-sky-300 hover:bg-sky-50 transition-colors;
 }
 
 .tool-card-featured {
-  @apply h-full flex flex-col;
+  @apply h-full flex flex-col rounded-3xl border border-slate-200 bg-gradient-to-br from-sky-50 via-white to-amber-50 shadow-sm;
 }
 
 .tool-card-icon {
-  @apply text-center;
+  @apply text-center rounded-full bg-white/90 p-4 shadow-sm;
 }
 
 .tool-card-header {
-  @apply flex items-start gap-3 mb-3;
+  @apply flex items-start gap-3 mb-4;
 }
 
 .tool-tags {
-  @apply flex flex-wrap gap-1;
+  @apply flex flex-wrap gap-2;
 }
 
 /* Tool Page Template */
 .tool-page-header {
-  @apply mb-8;
+  @apply mb-8 rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-sm;
 }
 
 .tool-icon-large {
-  @apply flex-shrink-0;
+  @apply flex-shrink-0 rounded-full bg-sky-100 p-4 text-sky-700;
 }
 
 .tool-interface {
-  @apply min-h-[400px] p-6;
+  @apply min-h-[400px] p-6 rounded-3xl border border-slate-200 bg-white/90 shadow-sm;
 }
 
 .tool-sidebar {
