@@ -1,0 +1,538 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafafa;
+  --foreground: #1a1a1a;
+  --primary: #1e5cb3;
+  --primary-hover: #184a94;
+  --primary-light: #e8f0fa;
+  --secondary: #333333;
+  --accent: #ffeb3b;
+  --accent-light: #fffde7;
+  --border: #d0d0d0;
+  --border-light: #e8e8e8;
+  --muted: #666666;
+  --muted-light: #f5f5f5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-muted: var(--muted);
+  --color-muted-light: var(--muted-light);
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Early 2000s aesthetic utilities */
+.btn {
+  @apply inline-flex items-center justify-center font-medium transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed border;
+}
+
+.btn-primary {
+  @apply bg-blue-600 text-white border-blue-600 hover:bg-blue-700 focus:ring-blue-500;
+}
+
+.btn-secondary {
+  @apply bg-white text-gray-700 border-gray-300 hover:bg-gray-50 focus:ring-gray-400;
+}
+
+.btn-danger {
+  @apply bg-red-600 text-white border-red-600 hover:bg-red-700 focus:ring-red-500;
+}
+
+.btn-warning {
+  @apply bg-yellow-600 text-white border-yellow-600 hover:bg-yellow-700 focus:ring-yellow-500;
+}
+
+.btn-success {
+  @apply bg-green-600 text-white border-green-600 hover:bg-green-700 focus:ring-green-500;
+}
+
+.btn-sm {
+  @apply px-3 py-1.5 text-sm gap-1.5;
+}
+
+.btn-md {
+  @apply px-4 py-2 text-base gap-2;
+}
+
+.btn-lg {
+  @apply px-6 py-3 text-lg gap-2;
+}
+
+.input {
+  @apply w-full px-3 py-2 border border-gray-300 bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-150;
+}
+
+.input-error {
+  @apply border-red-300 focus:ring-red-500;
+}
+
+.label {
+  @apply block text-sm font-medium text-gray-700 mb-1;
+}
+
+.form-group {
+  @apply mb-4;
+}
+
+.error-message {
+  @apply text-sm text-red-600 mt-1;
+}
+
+.hint-message {
+  @apply text-sm text-gray-500 mt-1;
+}
+
+.category-badge {
+  @apply inline-flex items-center px-2 py-0.5 text-xs font-medium border rounded;
+}
+
+.tag {
+  @apply inline-flex items-center px-2 py-0.5 text-xs border rounded;
+}
+
+/* Navbar */
+.navbar {
+  @apply border-b border-gray-200 bg-white sticky top-0 z-50;
+}
+
+/* Footer */
+.footer {
+  @apply border-t border-gray-200 bg-gray-50;
+}
+
+/* Tool containers */
+.tool-container {
+  @apply max-w-3xl mx-auto;
+}
+
+.tool-header {
+  @apply mb-6 pb-4 border-b border-gray-200;
+}
+
+.tool-title {
+  @apply text-2xl font-bold text-gray-900 mb-2;
+}
+
+.tool-description {
+  @apply text-gray-600;
+}
+
+/* Timer specific */
+.timer-section {
+  @apply text-center py-8;
+}
+
+.timer-display {
+  @apply text-7xl font-mono font-medium mb-2;
+}
+
+.timer-mode {
+  @apply text-lg text-gray-500 mb-4;
+}
+
+.timer-progress {
+  @apply w-full max-w-md mx-auto h-2 bg-gray-200 rounded overflow-hidden;
+}
+
+.timer-progress-bar {
+  @apply h-full bg-blue-600 transition-all duration-300;
+}
+
+.timer-controls {
+  @apply flex flex-wrap justify-center gap-3 mb-6;
+}
+
+.timer-stats {
+  @apply flex justify-center gap-8 mb-6 text-center;
+}
+
+.stat {
+  @apply flex flex-col;
+}
+
+.stat-value {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.stat-label {
+  @apply text-sm text-gray-500;
+}
+
+.timer-settings {
+  @apply mb-6;
+}
+
+.timer-settings summary {
+  @apply cursor-pointer font-medium text-gray-700 mb-2;
+}
+
+.settings-grid {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+.setting {
+  @apply flex flex-col gap-1;
+}
+
+.setting.checkbox {
+  @apply flex-row items-center;
+}
+
+.setting.checkbox label {
+  @apply flex items-center gap-2 cursor-pointer text-sm text-gray-700;
+}
+
+/* Flashcards */
+.deck-list-section {
+  @apply mt-6;
+}
+
+.section-header {
+  @apply flex items-center justify-between mb-4;
+}
+
+.deck-grid {
+  @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.deck-card {
+  @apply border border-gray-200 p-4 hover:border-blue-300 hover:bg-gray-50 transition-colors;
+}
+
+.deck-info h3 {
+  @apply font-semibold text-gray-900 mb-1;
+}
+
+.deck-meta {
+  @apply text-sm text-gray-500 mb-1;
+}
+
+.deck-desc {
+  @apply text-sm text-gray-600 mb-2 line-clamp-2;
+}
+
+.deck-actions {
+  @apply flex gap-2 mt-3;
+}
+
+.empty-state {
+  @apply text-center py-12 text-gray-500;
+}
+
+.empty-state.success {
+  @apply text-green-600;
+}
+
+.hint {
+  @apply text-sm text-gray-400 mt-2;
+}
+
+.deck-form {
+  @apply max-w-md;
+}
+
+.card-list {
+  @apply space-y-3;
+}
+
+.card-item {
+  @apply border border-gray-200 p-3 flex items-center justify-between;
+}
+
+.card-preview {
+  @apply flex-1 text-left;
+}
+
+.card-actions {
+  @apply flex gap-2;
+}
+
+.card-form {
+  @apply mt-6 p-4 border border-gray-200 bg-gray-50;
+}
+
+.form-actions {
+  @apply flex gap-2 mt-4;
+}
+
+.study-progress {
+  @apply flex justify-between text-sm text-gray-500 mb-4;
+}
+
+.flashcard {
+  @apply bg-white border border-gray-200 min-h-[200px] cursor-pointer transition-shadow hover:shadow-md;
+}
+
+.flashcard-inner {
+  @apply h-full p-8 flex flex-col justify-center;
+}
+
+.flashcard-label {
+  @apply text-xs font-medium text-gray-500 uppercase tracking-wider mb-2;
+}
+
+.flashcard-content {
+  @apply text-xl text-gray-900 whitespace-pre-wrap;
+}
+
+.flashcard-hint {
+  @apply text-sm text-gray-400 mt-4 italic;
+}
+
+.rating-buttons {
+  @apply flex flex-wrap justify-center gap-2 mt-6;
+}
+
+/* Quiz Maker */
+.quiz-list-section {
+  @apply mt-6;
+}
+
+.quiz-grid {
+  @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.quiz-card {
+  @apply border border-gray-200 p-4 hover:border-blue-300 hover:bg-gray-50 transition-colors;
+}
+
+.quiz-info h3 {
+  @apply font-semibold text-gray-900 mb-1;
+}
+
+.quiz-meta {
+  @apply text-sm text-gray-500 mb-1;
+}
+
+.quiz-best {
+  @apply text-sm text-green-600 font-medium mb-1;
+}
+
+.quiz-desc {
+  @apply text-sm text-gray-600 mb-2 line-clamp-2;
+}
+
+.quiz-actions {
+  @apply flex gap-2 mt-3;
+}
+
+.quiz-form {
+  @apply max-w-3xl;
+}
+
+.questions-section {
+  @apply mt-6;
+}
+
+.question-block {
+  @apply border border-gray-200 p-4 mb-4;
+}
+
+.question-block legend {
+  @apply font-medium text-gray-900 mb-2 block;
+}
+
+.options-group {
+  @apply mt-3 space-y-2;
+}
+
+.option-row {
+  @apply flex items-center gap-2;
+}
+
+.radio-label {
+  @apply flex items-center gap-2 cursor-pointer;
+}
+
+.quiz-progress {
+  @apply flex items-center gap-3 mt-4;
+}
+
+.progress-bar {
+  @apply flex-1 h-2 bg-gray-200 rounded overflow-hidden;
+}
+
+.progress-fill {
+  @apply h-full bg-blue-600 transition-all duration-300;
+}
+
+.question-section {
+  @apply mb-6;
+}
+
+.question-header {
+  @apply text-xs font-medium text-gray-500 uppercase tracking-wider mb-2;
+}
+
+.question-text {
+  @apply text-xl text-gray-900 mb-4;
+}
+
+.options-list {
+  @apply space-y-2;
+}
+
+.tf-options {
+  @apply flex gap-4;
+}
+
+.option-label {
+  @apply flex items-center gap-2 p-3 border border-gray-200 cursor-pointer transition-colors;
+}
+
+.option-label.selected {
+  @apply border-blue-400 bg-blue-50;
+}
+
+.option-label input {
+  @apply w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500;
+}
+
+.quiz-navigation {
+  @apply flex justify-between pt-4 border-t border-gray-200;
+}
+
+.quiz-results {
+  @apply text-center py-8;
+}
+
+.score-display {
+  @apply text-5xl font-bold text-blue-600 mb-2;
+}
+
+.results-actions {
+  @apply flex justify-center gap-3 mt-6;
+}
+
+.review-section {
+  @apply mt-8 text-left;
+}
+
+.review-section summary {
+  @apply cursor-pointer font-medium text-gray-700 mb-4;
+}
+
+.review-item {
+  @apply p-4 mb-4 border rounded;
+}
+
+.review-item.correct {
+  @apply border-green-300 bg-green-50;
+}
+
+.review-item.incorrect {
+  @apply border-red-300 bg-red-50;
+}
+
+.review-item h4 {
+  @apply font-medium text-gray-900 mb-2;
+}
+
+.correct-answer {
+  @apply text-green-600 font-medium;
+}
+
+.explanation {
+  @apply text-sm text-gray-600 mt-2;
+}
+
+/* Tool Cards */
+.tool-card-compact {
+  @apply block p-3 border border-gray-200 hover:border-blue-300 hover:bg-gray-50 transition-colors;
+}
+
+.tool-card-featured {
+  @apply h-full flex flex-col;
+}
+
+.tool-card-icon {
+  @apply text-center;
+}
+
+.tool-card-header {
+  @apply flex items-start gap-3 mb-3;
+}
+
+.tool-tags {
+  @apply flex flex-wrap gap-1;
+}
+
+/* Tool Page Template */
+.tool-page-header {
+  @apply mb-8;
+}
+
+.tool-icon-large {
+  @apply flex-shrink-0;
+}
+
+.tool-interface {
+  @apply min-h-[400px] p-6;
+}
+
+.tool-sidebar {
+  @apply space-y-6;
+}
+
+.tool-instructions {
+  @apply mt-8;
+}
+
+/* Layout */
+.main-content {
+  @apply flex-1;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .navbar,
+  .footer,
+  .btn,
+  .tool-sidebar {
+    display: none !important;
+  }
+  .tool-interface {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
