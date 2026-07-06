@@ -19,6 +19,7 @@ export function Footer() {
     ],
     company: [
       { href: "/about", label: "About Us" },
+      { href: "/changelog", label: "Changelog" },
       { href: "/contact", label: "Contact" },
       { href: "/privacy", label: "Privacy Policy" },
       { href: "/terms", label: "Terms of Service" },

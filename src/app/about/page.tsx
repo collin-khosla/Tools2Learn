@@ -29,9 +29,17 @@ export default async function AboutPage() {
 
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <section className="mb-16">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">
-            About The Creators
-          </h2>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-2xl font-bold text-gray-900">
+              About The Creators
+            </h2>
+            <Link
+              href="/changelog"
+              className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
+            >
+              View Changelog
+            </Link>
+          </div>
           <div className="prose prose-lg max-w-none text-gray-700 space-y-6">
             <p>
               Tools2Learn was created by my friend and me with the clear
