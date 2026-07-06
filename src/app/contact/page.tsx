@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea, Select } from "@/components/ui/Input";
-import { Card, CardContent } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -69,8 +69,8 @@ export default function ContactPage() {
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Contact Us</h1>
           <p className="text-lg text-gray-600 leading-relaxed">
-            Have questions, feedback, or suggestions? We'd love to hear from
-            you.
+            Have questions, feedback, or suggestions? We&apos;d love to hear
+            from you.
           </p>
         </div>
       </header>
@@ -87,7 +87,7 @@ export default function ContactPage() {
               <div className="mb-6 p-4 bg-green-50 border border-green-200 text-green-700">
                 <p className="font-medium">Message sent successfully!</p>
                 <p className="text-sm mt-1">
-                  We'll get back to you as soon as possible.
+                  We&apos;ll get back to you as soon as possible.
                 </p>
                 <Button
                   variant="secondary"

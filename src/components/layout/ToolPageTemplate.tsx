@@ -8,7 +8,7 @@
 import { ReactNode } from "react";
 import Link from "next/link";
 import { ToolConfig } from "@/types/tool";
-import { Card, CardContent } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { getToolRegistry } from "@/lib/tool-registry";
 

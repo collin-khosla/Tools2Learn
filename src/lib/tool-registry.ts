@@ -4,7 +4,6 @@
  */
 
 import type {
-  ToolConfig,
   ToolModule,
   ToolRegistry,
   ToolCategory,
@@ -69,9 +68,7 @@ class ToolRegistryImpl implements ToolRegistry {
 
   register(tool: ToolModule): void {
     if (this.tools.has(tool.config.id)) {
-      console.warn(
-        `Tool with ID "${tool.config.id}" already registered. Overwriting.`,
-      );
+      return;
     }
     this.tools.set(tool.config.id, tool);
   }

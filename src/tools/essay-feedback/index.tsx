@@ -5,7 +5,7 @@ import Link from "next/link";
 import { registerTool } from "@/lib/tool-registry";
 import { Button } from "@/components/ui/Button";
 import { storage } from "@/lib/utils";
-import type { ToolModule, ToolProps } from "@/types/tool";
+import type { ToolModule } from "@/types/tool";
 
 import type { FormEvent } from "react";
 
@@ -25,13 +25,17 @@ function saveEssays(essays: EssayEntry[]) {
   storage.set(STORAGE_KEY, essays);
 }
 
-export function EssayFeedbackTool({ config }: ToolProps) {
+export function EssayFeedbackTool() {
   const [essay, setEssay] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [essayCount, setEssayCount] = useState(0);
 
   useEffect(() => {
-    setEssayCount(loadEssays().length);
+    const timeoutId = window.setTimeout(() => {
+      setEssayCount(loadEssays().length);
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {

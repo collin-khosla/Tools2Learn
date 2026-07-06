@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { registerTool } from "@/lib/tool-registry";
-import type { ToolModule, ToolProps } from "@/types/tool";
+import type { ToolModule } from "@/types/tool";
 
 const STORAGE_KEY = "tools2learn-ela-book-discussions";
 
@@ -58,7 +58,7 @@ function saveMessages(messages: DiscussionMessage[]) {
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
 }
 
-export function ElaBookDiscussionTool({ config }: ToolProps) {
+export function ElaBookDiscussionTool() {
   const [selectedTopicId, setSelectedTopicId] = useState("");
   const [messages, setMessages] = useState<DiscussionMessage[]>([]);
   const [bookTitle, setBookTitle] = useState("");
@@ -69,7 +69,11 @@ export function ElaBookDiscussionTool({ config }: ToolProps) {
   const [topicSearch, setTopicSearch] = useState("");
 
   useEffect(() => {
-    setMessages(loadMessages());
+    const timeoutId = window.setTimeout(() => {
+      setMessages(loadMessages());
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   const selectedTopic = selectedTopicId

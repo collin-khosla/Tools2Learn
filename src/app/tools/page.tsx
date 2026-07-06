@@ -5,13 +5,12 @@
 "use client";
 
 import "@/tools";
-import { useState, useEffect, useMemo } from "react";
-import Link from "next/link";
+import { useMemo, useState } from "react";
 import { getToolRegistry } from "@/lib/tool-registry";
 import { ToolCard } from "@/components/ui";
 import { Button } from "@/components/ui/Button";
-import { Input, Select } from "@/components/ui/Input";
-import type { ToolModule, ToolCategory } from "@/types/tool";
+import { Select } from "@/components/ui/Input";
+import type { ToolCategory } from "@/types/tool";
 
 export default function ToolsDirectoryPage() {
   const registry = getToolRegistry();
@@ -22,13 +21,8 @@ export default function ToolsDirectoryPage() {
   const [sortBy, setSortBy] = useState<"name" | "category" | "featured">(
     "name",
   );
-  const [tools, setTools] = useState<ToolModule[]>([]);
-  const [categories] = useState(registry.getCategories());
-
-  // Initialize tools on mount
-  useEffect(() => {
-    setTools(registry.getAll());
-  }, []);
+  const tools = useMemo(() => registry.getAll(), [registry]);
+  const categories = useMemo(() => registry.getCategories(), [registry]);
 
   // Filter and sort tools
   const filteredTools = useMemo(() => {
@@ -157,7 +151,7 @@ export default function ToolsDirectoryPage() {
               <span className="text-sm text-gray-500">Active filters:</span>
               {searchQuery && (
                 <span className="filter-tag inline-flex items-center gap-1 px-2 py-1 text-sm bg-gray-100 text-gray-700 border border-gray-200">
-                  Search: "{searchQuery}"
+                  Search: &quot;{searchQuery}&quot;
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}

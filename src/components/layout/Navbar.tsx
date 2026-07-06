@@ -6,8 +6,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
 import { getToolRegistry } from "@/lib/tool-registry";
 import type { ToolModule } from "@/types/tool";
 
@@ -94,7 +92,6 @@ export function Navbar() {
               onBlur={handleBlur}
               className="input w-full pl-10 pr-4"
               autoComplete="off"
-              aria-expanded={showResults && results.length > 0}
               aria-controls="search-results"
               aria-autocomplete="list"
             />
@@ -116,10 +113,9 @@ export function Navbar() {
               <ul
                 id="search-results"
                 className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 shadow-lg rounded-b-lg max-h-60 overflow-auto z-50"
-                role="listbox"
               >
                 {results.map((tool) => (
-                  <li key={tool.config.id} role="option">
+                  <li key={tool.config.id}>
                     <Link
                       href={tool.config.route}
                       className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 transition-colors"
@@ -144,7 +140,7 @@ export function Navbar() {
             {showResults && results.length === 0 && searchQuery.trim() && (
               <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 shadow-lg rounded-b-lg px-3 py-2 z-50">
                 <p className="text-sm text-gray-500">
-                  No tools found for "{searchQuery}"
+                  No tools found for &quot;{searchQuery}&quot;
                 </p>
               </div>
             )}

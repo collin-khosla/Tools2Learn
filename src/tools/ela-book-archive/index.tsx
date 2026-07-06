@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { registerTool } from "@/lib/tool-registry";
-import type { ToolModule, ToolProps } from "@/types/tool";
+import type { ToolModule } from "@/types/tool";
 
 const STORAGE_KEY = "tools2learn-ela-book-archive-entries";
 
@@ -28,18 +28,17 @@ function loadSavedEntries(): ArchiveEntry[] {
   }
 }
 
-function saveEntries(entries: ArchiveEntry[]) {
-  if (typeof window === "undefined") return;
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-}
-
-export function ElaBookArchiveTool({ config }: ToolProps) {
+export function ElaBookArchiveTool() {
   const [query, setQuery] = useState("");
   const [entries, setEntries] = useState<ArchiveEntry[]>([]);
   const [sortBy, setSortBy] = useState<"rating" | "latest">("rating");
 
   useEffect(() => {
-    setEntries(loadSavedEntries());
+    const timeoutId = window.setTimeout(() => {
+      setEntries(loadSavedEntries());
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   const filteredBooks = useMemo(() => {

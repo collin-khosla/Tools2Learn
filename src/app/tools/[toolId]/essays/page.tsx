@@ -7,8 +7,12 @@ import "@/tools";
 import { getToolRegistry } from "@/lib/tool-registry";
 import { ToolPageTemplate } from "@/components/layout";
 import { Button } from "@/components/ui/Button";
-import { formatDate, generateId, storage } from "@/lib/utils";
-import type { ToolConfig } from "@/types/tool";
+import {
+  formatDate,
+  generateId,
+  normalizeRouteParam,
+  storage,
+} from "@/lib/utils";
 
 const ESSAY_STORAGE_KEY = "tools2learn-essay-feedback-submissions";
 const FEEDBACK_STORAGE_KEY = "tools2learn-essay-feedback-comments";
@@ -31,10 +35,6 @@ function loadEssays(): EssayEntry[] {
   return storage.get<EssayEntry[]>(ESSAY_STORAGE_KEY, []);
 }
 
-function saveEssays(entries: EssayEntry[]) {
-  storage.set(ESSAY_STORAGE_KEY, entries);
-}
-
 function loadFeedback(): EssayFeedback[] {
   return storage.get<EssayFeedback[]>(FEEDBACK_STORAGE_KEY, []);
 }
@@ -44,8 +44,8 @@ function saveFeedback(entries: EssayFeedback[]) {
 }
 
 export default function EssayLibraryPage() {
-  const params = useParams();
-  const toolId = params?.toolId ?? "";
+  const params = useParams<{ toolId?: string | string[] }>();
+  const toolId = normalizeRouteParam(params?.toolId);
   const registry = getToolRegistry();
   const toolModule = toolId ? registry.get(toolId) : undefined;
   const [essays, setEssays] = useState<EssayEntry[]>([]);
@@ -56,12 +56,22 @@ export default function EssayLibraryPage() {
   const [status, setStatus] = useState("");
 
   useEffect(() => {
-    const loadedEssays = loadEssays();
-    setEssays(loadedEssays);
-    setFeedback(loadFeedback());
-    if (loadedEssays.length > 0) {
-      setSelectedEssayId(loadedEssays[0].id);
-    }
+    const timeoutId = window.setTimeout(() => {
+      const loadedEssays = loadEssays();
+      const loadedFeedback = loadFeedback();
+      setEssays(loadedEssays);
+      setFeedback(loadedFeedback);
+      if (loadedEssays.length > 0) {
+        setSelectedEssayId((current) =>
+          current && loadedEssays.some((entry) => entry.id === current)
+            ? current
+            : loadedEssays[0].id,
+        );
+        setEditedCopy((current) => current || loadedEssays[0].content);
+      }
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   const selectedEssay = useMemo(
@@ -74,13 +84,13 @@ export default function EssayLibraryPage() {
     [feedback, selectedEssayId],
   );
 
-  useEffect(() => {
-    if (selectedEssay) {
-      setEditedCopy(selectedEssay.content);
-      setCommentMessage("");
-      setStatus("");
-    }
-  }, [selectedEssayId, selectedEssay]);
+  const handleSelectEssay = (essayId: string) => {
+    const nextEssay = essays.find((essay) => essay.id === essayId);
+    setSelectedEssayId(essayId);
+    setEditedCopy(nextEssay?.content ?? "");
+    setCommentMessage("");
+    setStatus("");
+  };
 
   const handleSubmitFeedback = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -195,7 +205,7 @@ export default function EssayLibraryPage() {
                     <button
                       key={entry.id}
                       type="button"
-                      onClick={() => setSelectedEssayId(entry.id)}
+                      onClick={() => handleSelectEssay(entry.id)}
                       className={`w-full rounded-3xl border px-4 py-4 text-left transition ${
                         entry.id === selectedEssayId
                           ? "border-amber-300 bg-amber-50 shadow-sm"
@@ -206,7 +216,7 @@ export default function EssayLibraryPage() {
                         {entry.content.slice(0, 80) || "Untitled essay"}
                       </p>
                       <div className="mt-2 flex items-center justify-between gap-2 text-xs text-slate-500">
-                        <span>{formatDate(entry.createdAt)}</span>
+                        <span>{formatDate(new Date(entry.createdAt))}</span>
                         <span>{count} feedback</span>
                       </div>
                     </button>
@@ -311,7 +321,7 @@ export default function EssayLibraryPage() {
                       className="rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm"
                     >
                       <div className="flex items-center justify-between gap-3 text-xs text-slate-500">
-                        <span>{formatDate(entry.createdAt)}</span>
+                        <span>{formatDate(new Date(entry.createdAt))}</span>
                         <span className="rounded-full bg-amber-100 px-2 py-1 text-amber-700">
                           Edited copy
                         </span>

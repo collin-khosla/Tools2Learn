@@ -3,18 +3,40 @@
  */
 
 /**
+ * Normalizes a Next.js route param that can be either a single string or an array of strings.
+ */
+export function normalizeRouteParam(
+  value: string | string[] | undefined,
+): string {
+  if (Array.isArray(value)) {
+    return (
+      value
+        .find((entry) => typeof entry === "string" && entry.trim().length > 0)
+        ?.trim() ?? ""
+    );
+  }
+
+  return typeof value === "string" ? value.trim() : "";
+}
+
+/**
  * Combines class names conditionally.
  * Similar to clsx but lightweight.
  */
-export function cn(...classes: (string | undefined | null | false | Record<string, boolean>)[]): string {
+export function cn(
+  ...classes: (string | undefined | null | false | Record<string, boolean>)[]
+): string {
   return classes
-    .flatMap(cls => {
+    .flatMap((cls) => {
       if (!cls) return [];
-      if (typeof cls === 'string') return cls.split(' ');
-      if (typeof cls === 'object') return Object.entries(cls).filter(([, v]) => v).map(([k]) => k);
+      if (typeof cls === "string") return cls.split(" ");
+      if (typeof cls === "object")
+        return Object.entries(cls)
+          .filter(([, v]) => v)
+          .map(([k]) => k);
       return [];
     })
-    .join(' ');
+    .join(" ");
 }
 
 /**
@@ -29,7 +51,7 @@ export function formatNumber(num: number): string {
  */
 export function formatRelativeTime(date: Date | number): string {
   const now = Date.now();
-  const then = typeof date === 'number' ? date : date.getTime();
+  const then = typeof date === "number" ? date : date.getTime();
   const diff = now - then;
 
   const seconds = Math.floor(diff / 1000);
@@ -40,18 +62,18 @@ export function formatRelativeTime(date: Date | number): string {
   if (days > 0) return `${days}d ago`;
   if (hours > 0) return `${hours}h ago`;
   if (minutes > 0) return `${minutes}m ago`;
-  return 'just now';
+  return "just now";
 }
 
 /**
  * Formats a date as a short string (e.g., "Jan 15, 2024").
  */
 export function formatDate(date: Date | number): string {
-  const d = typeof date === 'number' ? new Date(date) : date;
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
+  const d = typeof date === "number" ? new Date(date) : date;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
   }).format(d);
 }
 
@@ -67,7 +89,7 @@ export function generateId(): string {
  */
 export function debounce<T extends (...args: unknown[]) => unknown>(
   fn: T,
-  delay: number
+  delay: number,
 ): (...args: Parameters<T>) => void {
   let timeoutId: NodeJS.Timeout | null = null;
   return (...args: Parameters<T>) => {
@@ -81,7 +103,7 @@ export function debounce<T extends (...args: unknown[]) => unknown>(
  */
 export function throttle<T extends (...args: unknown[]) => unknown>(
   fn: T,
-  limit: number
+  limit: number,
 ): (...args: Parameters<T>) => void {
   let inThrottle = false;
   return (...args: Parameters<T>) => {
@@ -115,13 +137,19 @@ export function shuffle<T>(array: T[]): T[] {
 /**
  * Groups array items by a key function.
  */
-export function groupBy<T>(array: T[], keyFn: (item: T) => string): Record<string, T[]> {
-  return array.reduce((groups, item) => {
-    const key = keyFn(item);
-    if (!groups[key]) groups[key] = [];
-    groups[key].push(item);
-    return groups;
-  }, {} as Record<string, T[]>);
+export function groupBy<T>(
+  array: T[],
+  keyFn: (item: T) => string,
+): Record<string, T[]> {
+  return array.reduce(
+    (groups, item) => {
+      const key = keyFn(item);
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(item);
+      return groups;
+    },
+    {} as Record<string, T[]>,
+  );
 }
 
 /**
@@ -129,7 +157,7 @@ export function groupBy<T>(array: T[], keyFn: (item: T) => string): Record<strin
  */
 export function truncate(str: string, maxLength: number): string {
   if (str.length <= maxLength) return str;
-  return str.slice(0, maxLength - 3) + '...';
+  return str.slice(0, maxLength - 3) + "...";
 }
 
 /**
@@ -146,9 +174,9 @@ export function kebabCase(str: string): string {
   return str
     .toLowerCase()
     .trim()
-    .replace(/[_\s]+/g, '-')
-    .replace(/[^a-z0-9-]/g, '')
-    .replace(/-+/g, '-');
+    .replace(/[_\s]+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+    .replace(/-+/g, "-");
 }
 
 /**
@@ -156,7 +184,7 @@ export function kebabCase(str: string): string {
  */
 export const storage = {
   get<T>(key: string, defaultValue: T): T {
-    if (typeof window === 'undefined') return defaultValue;
+    if (typeof window === "undefined") return defaultValue;
     try {
       const item = localStorage.getItem(key);
       return item ? JSON.parse(item) : defaultValue;
@@ -166,7 +194,7 @@ export const storage = {
   },
 
   set<T>(key: string, value: T): void {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
@@ -175,7 +203,7 @@ export const storage = {
   },
 
   remove(key: string): void {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
     localStorage.removeItem(key);
   },
 };

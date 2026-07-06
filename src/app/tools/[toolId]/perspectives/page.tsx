@@ -6,7 +6,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import "@/tools";
 import { getToolRegistry } from "@/lib/tool-registry";
 import { ToolPageTemplate } from "@/components/layout";
-import type { ToolConfig } from "@/types/tool";
+import { normalizeRouteParam } from "@/lib/utils";
 
 type DiscussionTopic = {
   id: string;
@@ -57,16 +57,20 @@ function loadMessages(): DiscussionMessage[] {
 }
 
 export default function PerspectivesPage() {
-  const params = useParams();
+  const params = useParams<{ toolId?: string | string[] }>();
   const searchParams = useSearchParams();
   const topicId = searchParams?.get("topic") ?? "";
-  const toolId = params?.toolId ?? "";
+  const toolId = normalizeRouteParam(params?.toolId);
   const registry = getToolRegistry();
   const toolModule = toolId ? registry.get(toolId) : undefined;
   const [messages, setMessages] = useState<DiscussionMessage[]>([]);
 
   useEffect(() => {
-    setMessages(loadMessages());
+    const timeoutId = window.setTimeout(() => {
+      setMessages(loadMessages());
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   const selectedTopic = useMemo(

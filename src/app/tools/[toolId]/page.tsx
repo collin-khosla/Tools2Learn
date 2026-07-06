@@ -7,10 +7,10 @@ import { notFound } from "next/navigation";
 import { getToolRegistry } from "@/lib/tool-registry";
 import { initializeToolRegistry } from "@/lib/tool-registry.server";
 import { ToolPageTemplate } from "@/components/layout";
-import type { ToolModule } from "@/types/tool";
+import { normalizeRouteParam } from "@/lib/utils";
 
 interface ToolPageProps {
-  params: Promise<{ toolId: string }>;
+  params: Promise<{ toolId?: string | string[] }>;
 }
 
 export async function generateStaticParams() {
@@ -21,7 +21,8 @@ export async function generateStaticParams() {
 }
 
 export default async function ToolPage({ params }: ToolPageProps) {
-  const { toolId } = await params;
+  const { toolId: rawToolId } = await params;
+  const toolId = normalizeRouteParam(rawToolId);
   await initializeToolRegistry();
   const registry = getToolRegistry();
   const toolModule = registry.get(toolId);

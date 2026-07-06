@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { registerTool } from "@/lib/tool-registry";
 import { Button } from "@/components/ui/Button";
-import type { ToolModule, ToolProps } from "@/types/tool";
+import type { ToolModule } from "@/types/tool";
 
 import type { FormEvent } from "react";
 
-function FeedbackBoxTool({ config }: ToolProps) {
+function FeedbackBoxTool() {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "sent">("idle");
 
