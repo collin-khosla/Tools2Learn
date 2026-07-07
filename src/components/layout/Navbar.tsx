@@ -90,13 +90,13 @@ export function Navbar() {
               onChange={(e) => handleSearch(e.target.value)}
               onFocus={handleFocus}
               onBlur={handleBlur}
-              className="input w-full pl-10 pr-4"
+              className="input w-full pl-11 pr-4"
               autoComplete="off"
               aria-controls="search-results"
               aria-autocomplete="list"
             />
             <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

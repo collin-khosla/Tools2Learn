@@ -6,6 +6,7 @@
 
 import "@/tools";
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { getToolRegistry } from "@/lib/tool-registry";
 import { ToolCard } from "@/components/ui";
 import { Button } from "@/components/ui/Button";
@@ -98,11 +99,11 @@ export default function ToolsDirectoryPage() {
                 placeholder="Search tools by name, description, or tags..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="input w-full pl-10 pr-4"
+                className="input w-full pl-11 pr-4"
                 autoComplete="off"
               />
               <svg
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -115,6 +116,33 @@ export default function ToolsDirectoryPage() {
                   d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                 />
               </svg>
+              {/* Live search results */}
+              {searchQuery.trim() && filteredTools.length > 0 && (
+                <ul
+                  className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 shadow-lg rounded-b-lg max-h-64 overflow-auto z-50"
+                  role="list"
+                  aria-label="Search results"
+                >
+                  {filteredTools.map((tool) => (
+                    <li key={tool.config.id}>
+                      <Link
+                        href={tool.config.route}
+                        className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 transition-colors"
+                        onClick={() => setSearchQuery("")}
+                      >
+                        <div>
+                          <p className="font-medium text-gray-900 text-sm">
+                            {tool.config.name}
+                          </p>
+                          <p className="text-xs text-gray-500">
+                            {tool.config.category}
+                          </p>
+                        </div>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             <div className="flex flex-wrap gap-3">

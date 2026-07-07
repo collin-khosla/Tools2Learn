@@ -56,7 +56,9 @@ export function Footer() {
             </p>
             <div className="flex gap-4">
               <a
-                href="#"
+                href="https://x.com/"
+                target="_blank"
+                rel="noreferrer"
                 className="text-gray-400 hover:text-gray-600"
                 aria-label="Twitter"
               >
@@ -70,7 +72,9 @@ export function Footer() {
                 </svg>
               </a>
               <a
-                href="#"
+                href="https://github.com/collin-khosla/tools2learn"
+                target="_blank"
+                rel="noreferrer"
                 className="text-gray-400 hover:text-gray-600"
                 aria-label="GitHub"
               >
@@ -84,7 +88,9 @@ export function Footer() {
                 </svg>
               </a>
               <a
-                href="#"
+                href="https://discord.com/"
+                target="_blank"
+                rel="noreferrer"
                 className="text-gray-400 hover:text-gray-600"
                 aria-label="Discord"
               >

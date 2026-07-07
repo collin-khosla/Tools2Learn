@@ -142,52 +142,23 @@ export default async function AboutPage() {
         </section>
 
         <section className="mb-16">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Technology</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">Community</h2>
           <div className="prose prose-lg max-w-none text-gray-700 space-y-4">
-            <p>Tools2Learn is built with modern, reliable technology:</p>
+            <p>
+              Tools2Learn grows best when students, teachers, and learners share
+              what helps them most.
+            </p>
             <ul className="list-disc list-inside space-y-2">
+              <li>Suggest a new tool idea that would make studying easier</li>
+              <li>Share feedback about what feels helpful or confusing</li>
+              <li>Help improve the experience for other students</li>
               <li>
-                <strong>Next.js 15</strong> — React framework with App Router
-              </li>
-              <li>
-                <strong>TypeScript</strong> — Type-safe development
-              </li>
-              <li>
-                <strong>Tailwind CSS</strong> — Utility-first styling
-              </li>
-              <li>
-                <strong>React 18</strong> — Component-based UI
+                Support the site by sharing it with classmates and friends
               </li>
             </ul>
             <p>
-              The plugin architecture makes it easy to add new tools. Each tool
-              is a self-contained module with its own configuration, component,
-              and optional settings. Tools automatically appear in the
-              directory, search results, and category pages without manual
-              updates.
-            </p>
-          </div>
-        </section>
-
-        <section className="mb-16">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">
-            Contributing
-          </h2>
-          <div className="prose prose-lg max-w-none text-gray-700 space-y-4">
-            <p>
-              Have an idea for a new tool? Found a bug? Want to improve an
-              existing tool?
-            </p>
-            <ul className="list-disc list-inside space-y-2">
-              <li>Open an issue on GitHub with your suggestion</li>
-              <li>Submit a pull request with a new tool implementation</li>
-              <li>Report bugs or usability issues</li>
-              <li>Help translate tools to other languages</li>
-            </ul>
-            <p>
-              The modular architecture means new tools can be added by creating
-              a single folder with a configuration file and component — no
-              changes to core application code required.
+              The goal is simple: keep building a place where studying feels
+              more organized, less overwhelming, and genuinely useful.
             </p>
           </div>
         </section>
