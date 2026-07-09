@@ -78,27 +78,15 @@ export default function ContactPage() {
       <main className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid gap-8">
           {/* Contact Form */}
-          <Card variant="bordered" padding="lg">
+          <Card
+            variant="bordered"
+            padding="lg"
+            className="opacity-50 grayscale"
+            title="This box will be available to use soon. In the meantime, please join our Discord server to contact us!"
+          >
             <h2 className="text-xl font-bold text-gray-900 mb-6">
               Send a Message
             </h2>
-
-            {status === "success" && (
-              <div className="mb-6 p-4 bg-green-50 border border-green-200 text-green-700">
-                <p className="font-medium">Message sent successfully!</p>
-                <p className="text-sm mt-1">
-                  We&apos;ll get back to you as soon as possible.
-                </p>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => setStatus("idle")}
-                  className="mt-3"
-                >
-                  Send Another
-                </Button>
-              </div>
-            )}
 
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               <Input
@@ -109,7 +97,7 @@ export default function ContactPage() {
                 error={errors.name}
                 placeholder="Your name"
                 required
-                disabled={status === "submitting"}
+                disabled
               />
 
               <Input
@@ -121,7 +109,7 @@ export default function ContactPage() {
                 error={errors.email}
                 placeholder="your@email.com"
                 required
-                disabled={status === "submitting"}
+                disabled
               />
 
               <Select
@@ -139,7 +127,7 @@ export default function ContactPage() {
                   { value: "other", label: "Other" },
                 ]}
                 required
-                disabled={status === "submitting"}
+                disabled
               />
 
               <Textarea
@@ -151,17 +139,12 @@ export default function ContactPage() {
                 placeholder="Describe your issue, suggestion, or feedback in detail..."
                 rows={6}
                 required
-                disabled={status === "submitting"}
+                disabled
               />
 
               <div className="pt-4">
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full"
-                  disabled={status === "submitting"}
-                >
-                  {status === "submitting" ? "Sending..." : "Send Message"}
+                <Button type="submit" size="lg" className="w-full" disabled>
+                  Send Message
                 </Button>
               </div>
             </form>
@@ -201,12 +184,17 @@ export default function ContactPage() {
                 </span>
                 <div>
                   <h3 className="font-semibold text-gray-900">Email</h3>
-                  <p className="text-gray-600">For private inquiries</p>
+                  <p className="text-gray-600">
+                    An email will be posted soon. Join our Discord server if you
+                    want to contact us!
+                  </p>
                   <a
-                    href="mailto:hello@tools2learn.com"
+                    href="https://discord.gg/mzUbc3ePG"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-blue-600 hover:underline text-sm mt-1 inline-block"
                   >
-                    hello@tools2learn.com
+                    Join Discord →
                   </a>
                 </div>
               </div>

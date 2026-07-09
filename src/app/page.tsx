@@ -238,7 +238,7 @@ export default async function HomePage() {
 
 const WHY_FEATURES = [
   {
-    icon: "📘",
+    icon: "📚",
     title: "Community-Driven",
     description:
       "Students can share insights, vote on discussions, and help build the archive together.",

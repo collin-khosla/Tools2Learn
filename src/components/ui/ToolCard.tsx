@@ -23,7 +23,7 @@ const ICON_MAP: Record<string, string> = {
   "flask-conical": "🧪",
   target: "🎯",
   languages: "🌐",
-  book: "📚",
+    book: "📚",
   pen: "✏️",
   tool: "🔧",
 };

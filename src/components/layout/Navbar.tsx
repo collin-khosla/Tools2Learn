@@ -55,9 +55,7 @@ export function Navbar() {
             className="flex items-center gap-2"
             aria-label="Tools2Learn Home"
           >
-            <span className="text-2xl" aria-hidden="true">
-              📚
-            </span>
+            <img src="https://i.imgur.com/1MBo0Lx.png" alt="Tools2Learn" className="h-12 w-auto" />
             <span className="font-bold text-lg text-gray-900">Tools2Learn</span>
           </Link>
 
@@ -140,7 +138,7 @@ export function Navbar() {
             {showResults && results.length === 0 && searchQuery.trim() && (
               <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 shadow-lg rounded-b-lg px-3 py-2 z-50">
                 <p className="text-sm text-gray-500">
-                  No tools found for &quot;{searchQuery}&quot;
+                  No tools found for "{searchQuery}"
                 </p>
               </div>
             )}

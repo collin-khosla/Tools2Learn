@@ -500,7 +500,7 @@ const toolModule: ToolModule = {
     featured: true,
     version: "1.0.0",
     author: "Tools2Learn",
-    tags: ["ELA", "discussion", "books", "themes", "symbols", "polls"],
+    tags: ["ELA", "discussion", "📚", "themes", "symbols", "polls"],
     estimatedTime: 5,
     difficulty: "beginner",
   },
